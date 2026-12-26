@@ -108,7 +108,7 @@ def left_off(folder, name):
 
 
 def note(s, heading=""):
-    """Open this session's file in nvim, in a small floating terminal."""
+    """Open this session's file in nvim, in a terminal on the parking workspace."""
     folder, name, path = note_path(s)
     os.makedirs(folder, exist_ok=True)
     if not os.path.exists(path):
@@ -122,7 +122,7 @@ def note(s, heading=""):
         return dispatch('focus({ window = "class:lockin-notes" })')  # already open
     command = shlex.join(["alacritty", "--class", "lockin-notes", "-T", os.path.basename(path),
                           "-o", "window.dynamic_title=false", "-e", "nvim", "+", path])
-    dispatch(f"exec_cmd({json.dumps(command, ensure_ascii=False)})")  # Hyprland starts it, so nothing waits
+    dispatch(f'exec_cmd({json.dumps(command, ensure_ascii=False)}, {{ workspace = "{s["rules"]["workspaces"]["parking"]}" }})')  # Hyprland starts it, so nothing waits
 
 
 # ---- the session ----
