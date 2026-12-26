@@ -14,7 +14,8 @@ block = ["steam"]         # closed
 parking = ["discord"]     # only on the parking workspace
 
 [notes]
-folder = "~/Documents/focus"   # one file per task per day
+# one file per task per day
+# folder = "~/somewhere"     # default: focus/ in your Documents folder (~/.config/user-dirs.dirs)
 open_at_start = true           # shows where you stopped last time
 open_at_end = true             # write where you stopped
 

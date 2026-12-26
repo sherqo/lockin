@@ -21,7 +21,7 @@ DEFAULTS = {
     "workspaces": {"work": [1, 2, 3], "parking": 10, "second_screen": [7, 8, 9]},
     "sites": {"block": [], "parking": []},
     "apps": {"block": [], "parking": []},
-    "notes": {"folder": "~/Documents/focus", "open_at_start": True, "open_at_end": True},
+    "notes": {"open_at_start": True, "open_at_end": True},
     "minutes_per_hour": {},
 }
 
@@ -81,8 +81,17 @@ def ask_minutes(question):
 
 # ---- notes ----
 
+def documents():
+    """Your Documents folder, as set in ~/.config/user-dirs.dirs."""
+    try:
+        with open(HOME + "/.config/user-dirs.dirs") as f:
+            found = re.search(r'^XDG_DOCUMENTS_DIR="(.+)"', f.read(), re.M)
+    except OSError:
+        found = None
+    return found[1].replace("$HOME", HOME) if found else HOME + "/Documents"
+
 def note_path(s):
-    folder = os.path.expanduser(s["rules"].get("notes", {}).get("folder", DEFAULTS["notes"]["folder"]))
+    folder = os.path.expanduser(s["rules"].get("notes", {}).get("folder") or documents() + "/focus")
     name = "-".join(re.sub(r"[^\w\- ]+", " ", s["task"]).split()) or "session"
     return folder, name, f"{folder}/{time.strftime('%F')} {name}.md"
 

@@ -68,7 +68,7 @@ The first setting lets Zen install **any** unsigned extension, not only this one
 
 ## Settings
 
-`~/.config/focus/config.toml` holds the workspaces, blocked and parking sites and apps, minutes per hour and the notes folder. Changes apply from the next session.
+`~/.config/focus/config.toml` holds the workspaces, blocked and parking sites and apps, minutes per hour. Notes go to `focus/` inside your Documents folder, as set in `~/.config/user-dirs.dirs`; set `folder` under `[notes]` to use another place. Changes apply from the next session.
 
 ## Limits
 
