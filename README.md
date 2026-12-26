@@ -1,4 +1,4 @@
-# focus
+# lockin
 
 A focus mode for Hyprland and Zen Browser. Say what you're doing and for how long, and your work workspaces stay clean until the time is up.
 
@@ -22,28 +22,28 @@ A focus mode for Hyprland and Zen Browser. Say what you're doing and for how lon
 **1. Get it**
 
 ```sh
-git clone https://github.com/sherqo/focus
-cd focus
+git clone https://github.com/sherqo/lockin
+cd lockin
 ./install.sh
 ```
 
 **2. Hyprland.** Add this line to `~/.config/hypr/hyprland.lua`, then run `hyprctl reload`:
 
 ```lua
-require("focus")
+require("lockin")
 ```
 
-**3. Waybar.** Add `"custom/focus"` to one of your module lists and this to the config, then restart Waybar:
+**3. Waybar.** Add `"custom/lockin"` to one of your module lists and this to the config, then restart Waybar:
 
 ```jsonc
-"custom/focus": {
-  "exec": "~/.local/bin/focus bar",
+"custom/lockin": {
+  "exec": "~/.local/bin/lockin bar",
   "return-type": "json",
   "escape": true,
   "hide-empty-text": true,
   "interval": 1,
-  "on-click": "~/.local/bin/focus stop",
-  "on-scroll-up": "~/.local/bin/focus more",
+  "on-click": "~/.local/bin/lockin stop",
+  "on-scroll-up": "~/.local/bin/lockin more",
 },
 ```
 
@@ -52,7 +52,7 @@ require("focus")
 1. In `about:config`, set `xpinstall.signatures.required` to `false`.
 2. There too, set `zen.window-sync.sync-only-pinned-tabs` to `true`.
 3. Restart Zen.
-4. In `about:addons`, click the gear, choose **Install Add-on From File**, and pick `~/.local/share/focus/focus.xpi` (press Ctrl+H to see hidden folders).
+4. In `about:addons`, click the gear, choose **Install Add-on From File**, and pick `~/.local/share/lockin/lockin.xpi` (press Ctrl+H to see hidden folders).
 
 The first setting lets Zen install **any** unsigned extension, not only this one. The second stops Zen from mirroring normal tabs between windows.
 
@@ -64,11 +64,11 @@ The first setting lets Zen install **any** unsigned extension, not only this one
 | Open the notes | SUPER + SHIFT + period |
 | Add a minute | scroll up on the timer |
 | Stop early | SUPER + period, or click the timer |
-| Stop right now | `~/.local/bin/focus stop --force` |
+| Stop right now | `~/.local/bin/lockin stop --force` |
 
 ## Settings
 
-`~/.config/focus/config.toml` holds the workspaces, blocked and parking sites and apps, minutes per hour and the notes folder. Changes apply from the next session.
+`~/.config/lockin/config.toml` holds the workspaces, blocked and parking sites and apps, minutes per hour. Notes go to `lockin/` inside your Documents folder, as set in `~/.config/user-dirs.dirs`; set `folder` under `[notes]` to use another place. Changes apply from the next session.
 
 ## Limits
 

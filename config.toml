@@ -1,8 +1,8 @@
-# Focus mode settings. Changes apply from the next session.
+# Lockin settings. Changes apply from the next session.
 
 [workspaces]
 work = [1, 2, 3]
-parking = 10              # for everything that isn't work. All others are closed during focus
+parking = 10              # for everything that isn't work. All others are closed during lockin
 second_screen = [7, 8, 9] # closed workspaces on your second screen: these send you to parking
 
 [sites]                   # "site.com" or "site.com/path"
@@ -14,7 +14,8 @@ block = ["steam"]         # closed
 parking = ["discord"]     # only on the parking workspace
 
 [notes]
-folder = "~/Documents/focus"   # one file per task per day
+# one file per task per day
+# folder = "~/somewhere"     # default: lockin/ in your Documents folder (~/.config/user-dirs.dirs)
 open_at_start = true           # shows where you stopped last time
 open_at_end = true             # write where you stopped
 

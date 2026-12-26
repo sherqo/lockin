@@ -1,5 +1,5 @@
-// Asks ~/bin/focus what to do with the page you are looking at. All the rules and lists are there.
-const ask = message => browser.runtime.sendNativeMessage("focus", message).catch(() => ({ do: "ok" }));
+// Asks ~/bin/lockin what to do with the page you are looking at. All the rules and lists are there.
+const ask = message => browser.runtime.sendNativeMessage("lockin", message).catch(() => ({ do: "ok" }));
 let parking = null, busy = false;
 const stuck = new Set(); // tabs whose window could not be found: never open a second one for them
 

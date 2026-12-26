@@ -1,9 +1,9 @@
 {
   "manifest_version": 2,
-  "name": "Focus",
-  "version": "2.1",
-  "description": "Keeps distracting sites away while focus mode is on",
-  "browser_specific_settings": { "gecko": { "id": "focus@sherqo" } },
+  "name": "Lockin",
+  "version": "3.0",
+  "description": "Keeps distracting sites away while lockin is on",
+  "browser_specific_settings": { "gecko": { "id": "lockin@sherqo" } },
   "permissions": ["tabs", "nativeMessaging"],
   "background": { "scripts": ["background.js"] }
 }
