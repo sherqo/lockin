@@ -1,20 +1,20 @@
 #!/usr/bin/python3
-"""Focus mode: one task, a timer, a quiet work screen. Settings: ~/.config/focus/config.toml
+"""Lockin, a focus mode: one task, a timer, a quiet work screen. Settings: ~/.config/lockin/config.toml
 
-focus                start a session, or stop it early (wait 10 seconds and say why)
-focus stop --force   stop right now
-focus more           add a minute
-focus note           open this session's notes
+lockin                start a session, or stop it early (wait 10 seconds and say why)
+lockin stop --force   stop right now
+lockin more           add a minute
+lockin note           open this session's notes
 
 The rest is called for you: "bar" by waybar every second, "workspace" and "window"
-by Hyprland (focus.lua), and the browser extension runs this file for each question."""
+by Hyprland (lockin.lua), and the browser extension runs this file for each question."""
 import fcntl, glob, json, os, re, shlex, struct, subprocess, sys, time, tomllib
 from urllib.parse import urlsplit
 
 HOME = os.path.expanduser("~")
-CONFIG = HOME + "/.config/focus/config.toml"
-STATE = HOME + "/.cache/focus.json"  # exists only during a session
-LOG = HOME + "/.local/state/focus-quits.log"
+CONFIG = HOME + "/.config/lockin/config.toml"
+STATE = HOME + "/.cache/lockin.json"  # exists only during a session
+LOG = HOME + "/.local/state/lockin-quits.log"
 
 # Used for anything missing from the settings file
 DEFAULTS = {
@@ -71,7 +71,7 @@ def ask(question, choices=""):
 
 
 def say(title, body, ms=4000):
-    run("notify-send", "-a", "Focus", "-u", "critical", "-t", str(ms), title, body)
+    run("notify-send", "-a", "Lockin", "-u", "critical", "-t", str(ms), title, body)
 
 
 def ask_minutes(question):
@@ -91,7 +91,7 @@ def documents():
     return found[1].replace("$HOME", HOME) if found else HOME + "/Documents"
 
 def note_path(s):
-    folder = os.path.expanduser(s["rules"].get("notes", {}).get("folder") or documents() + "/focus")
+    folder = os.path.expanduser(s["rules"].get("notes", {}).get("folder") or documents() + "/lockin")
     name = "-".join(re.sub(r"[^\w\- ]+", " ", s["task"]).split()) or "session"
     return folder, name, f"{folder}/{time.strftime('%F')} {name}.md"
 
@@ -118,9 +118,9 @@ def note(s, heading=""):
     if heading:
         with open(path, "a") as f:
             f.write(f"\n## {heading} {time.strftime('%H:%M')}\n")
-    elif any(w["class"] == "focus-notes" and w["title"] == os.path.basename(path) for w in hypr("clients") or []):
-        return dispatch('focus({ window = "class:focus-notes" })')  # already open
-    command = shlex.join(["alacritty", "--class", "focus-notes", "-T", os.path.basename(path),
+    elif any(w["class"] == "lockin-notes" and w["title"] == os.path.basename(path) for w in hypr("clients") or []):
+        return dispatch('focus({ window = "class:lockin-notes" })')  # already open
+    command = shlex.join(["alacritty", "--class", "lockin-notes", "-T", os.path.basename(path),
                           "-o", "window.dynamic_title=false", "-e", "nvim", "+", path])
     dispatch(f"exec_cmd({json.dumps(command, ensure_ascii=False)})")  # Hyprland starts it, so nothing waits
 
@@ -132,7 +132,7 @@ def start():
         with open(CONFIG, "rb") as f:
             rules = tomllib.load(f)
     except (OSError, tomllib.TOMLDecodeError) as e:
-        return say("Focus can't read its settings", str(e), 10000)
+        return say("Lockin can't read its settings", str(e), 10000)
     rules = {name: {**default, **rules.get(name, {})} for name, default in DEFAULTS.items()}
     finish()  # one that ran out a moment ago: put its do-not-disturb back first
     task = ask("What are you doing?")
@@ -354,7 +354,7 @@ def main():
         if active(s):
             note(s)
         else:
-            say("No focus session", "Notes open during a session. SUPER+period starts one.")
+            say("No lockin session", "Notes open during a session. SUPER+period starts one.")
     elif args == ["more"]:
         if active(s):
             s["end"] += 60
