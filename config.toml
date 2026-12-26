@@ -1,0 +1,23 @@
+# Focus mode settings. Changes apply from the next session.
+
+[workspaces]
+work = [1, 2, 3]
+parking = 10              # for everything that isn't work. All others are closed during focus
+second_screen = [7, 8, 9] # closed workspaces on your second screen: these send you to parking
+
+[sites]                   # "site.com" or "site.com/path"
+block = ["youtube.com/shorts", "instagram.com", "x.com", "twitter.com", "reddit.com", "tiktok.com", "facebook.com"]
+parking = ["youtube.com", "whatsapp.com"]   # only on the parking workspace
+
+[apps]                    # window class, shown by: hyprctl clients
+block = ["steam"]         # closed
+parking = ["discord"]     # only on the parking workspace
+
+[notes]
+folder = "~/Documents/focus"   # one file per task per day
+open_at_start = true           # shows where you stopped last time
+open_at_end = true             # write where you stopped
+
+[minutes_per_hour]        # sites or apps. Counted only while you look at it, resets every hour
+"youtube.com" = 5
+"whatsapp.com" = 5
